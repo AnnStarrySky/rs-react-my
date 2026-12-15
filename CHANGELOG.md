@@ -53,3 +53,20 @@
 ### Next
 
 - A behavior test for the search form, then Feature 3 (fetching weather, loading and error states).
+
+## 2026-12-15 — Session 3: SearchBar tests
+
+### What I did
+
+- Added three `SearchBar` tests: submitting a city calls `onSearch` with the city and default units, an empty city does not call `onSearch`, and a selected unit is passed to `onSearch`.
+- Ran `pnpm coverage` and used the report to find untested lines. The units `<select>` handler was not covered, so I added the third test for it.
+
+### Decisions
+
+- I used `fireEvent` from React Testing Library instead of `userEvent`, because it needs no extra package and is enough for a simple form. The downside is that `fireEvent` dispatches a single event, while `userEvent` repeats the whole sequence a real user produces (focus, key presses). For a more complex form, `userEvent` would be more reliable.
+- The tests find elements by label and role, the way a user sees the page, so they do not depend on the component's internals.
+- I use GitHub Copilot Free as the coaching assistant and turned off inline suggestions, so that I write the code myself.
+
+### Next
+
+- Feature 3: fetching weather, loading and error states.
