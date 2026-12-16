@@ -70,3 +70,32 @@
 ### Next
 
 - Feature 3: fetching weather, loading and error states.
+
+## 2026-12-15 — Session 4: fetching weather (Features 3 and 6)
+
+### What I did
+
+- Added `src/api/openMeteo.ts`: `geocodeCity` (city to coordinates) and `fetchCurrentWeather` (coordinates to temperature and weather code).
+- Added `src/weather.ts`: weather code descriptions and Celsius to Fahrenheit conversion.
+- Added `WeatherResults`: it runs the requests in `useEffect` and shows loading, error and success states.
+- Replaced the temporary line in `App` with `WeatherResults`.
+- Added tests for `WeatherResults` (loading, success, error, aborting the old request) and for temperature conversion.
+
+### Decisions
+
+- Units: I always request Celsius and convert to Fahrenheit only for display, because `tempC` in `SavedLocation` is named in Celsius.
+- API calls live in a separate module, so tests can mock them with one `vi.mock`.
+- The request stays inside `WeatherResults`, not in a custom hook. It is used in one place now. I will revisit this in Feature 4.
+- Each submit creates a new `query` object and starts a new request. The cleanup function aborts the old request, so a stale response never updates the state.
+- The linter flagged `setState` in the effect. I store the result together with its query and treat a result for another query as loading.
+- I used `<output>` instead of `role="status"`, as the linter suggested.
+- Tests: I test only what the user sees and the rule that old requests are aborted. I skip fallback texts and call arguments, because they are implementation details.
+
+### What I learned
+
+- `fetch` does not throw on HTTP errors, so I check `response.ok` myself.
+- An `AbortController` aborted in the effect cleanup cancels an outdated request.
+
+### Next
+
+- Feature 4: saved locations.
