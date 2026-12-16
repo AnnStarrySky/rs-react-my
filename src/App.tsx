@@ -1,3 +1,8 @@
+import { useState } from 'react';
+import { SearchBar } from './components/SearchBar';
+import { WeatherResults } from './components/WeatherResults';
+import type { SearchQuery } from './types';
+
 /**
  * Placeholder starting point.
  *
@@ -7,14 +12,15 @@
  * you go, and record each decision in CHANGELOG.md.
  */
 export function App() {
+  const [query, setQuery] = useState<SearchQuery | null>(null);
+
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Weather Dashboard</h1>
+      <section aria-label="Search">
+        <SearchBar onSearch={setQuery} />
+      </section>
+      <section aria-label="Results">{query && <WeatherResults query={query} />}</section>
     </main>
   );
 }
