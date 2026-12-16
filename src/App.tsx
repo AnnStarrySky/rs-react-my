@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SearchBar } from './components/SearchBar';
+import { WeatherResults } from './components/WeatherResults';
 import type { SearchQuery } from './types';
 
 /**
@@ -19,13 +20,7 @@ export function App() {
       <section aria-label="Search">
         <SearchBar onSearch={setQuery} />
       </section>
-      <section aria-label="Results">
-        {query && (
-          <p>
-            Searching for {query.city} ({query.units})
-          </p>
-        )}
-      </section>
+      <section aria-label="Results">{query && <WeatherResults query={query} />}</section>
     </main>
   );
 }
