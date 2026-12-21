@@ -52,7 +52,25 @@
   `AboutPage`, `NotFoundPage`.
 - Updated the `App` test: renders `<App />` in `MemoryRouter`
   at `/character?page=1` and checks the "Character List" heading.
+- Added types and API functions for Rick & Morty API (`fetch` + `useEffect`).
 
 ### Next
 
-- Add types and API functions for Rick & Morty API (`fetch` + `useEffect`).
+- `CharacterListPage`: load characters (`useCharacters` hook), pagination,
+  search, loading / error states.
+
+## 2026-12-22 — Session 2: list, pagination
+
+### Done
+
+- `CharacterListPage`: loads characters via `useCharacters` hook
+  (`fetch` + `AbortController` for race conditions).
+- `CharacterListPage`: shows loading / error / list.
+- `CharacterListPage`: pagination — Prev / Next buttons, disabled on edges,
+  page + search preserved in URL.
+- Extracted `Pagination`, `CharacterList` components and `usePageParam`,
+  `useCharacters` hooks.
+
+### Next
+
+- Search (submit form, resets `page` to 1, keeps `search` in URL).
