@@ -1,30 +1,20 @@
-import { useEffect } from 'react';
-import { Outlet, useSearchParams } from 'react-router';
+import { Outlet } from 'react-router';
 import { useCharacters } from '../hooks/useCharacters.ts';
+import { usePageParam } from '../hooks/usePageParam.ts';
+import { CharacterList } from '../components/CharacterList.tsx';
+import { Pagination } from '../components/Pagination.tsx';
 
 export function CharacterListPage() {
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const pageParam = searchParams.get('page');
-  const parsedPage = Number(pageParam);
-  const isValidPage = Boolean(pageParam?.trim()) && Number.isInteger(parsedPage) && parsedPage >= 1;
-  const page = isValidPage ? parsedPage : 1;
-  const search = searchParams.get('search') ?? '';
-
-  useEffect(() => {
-    if (!isValidPage) {
-      setSearchParams(
-        (prev) => {
-          const next = new URLSearchParams(prev);
-          next.set('page', '1');
-          return next;
-        },
-        { replace: true },
-      );
-    }
-  }, [isValidPage, setSearchParams]);
-
+  const { page, search, setSearchParams } = usePageParam();
   const { characters, info, loading, error } = useCharacters(page, search);
+
+  const handlePageChange = (newPage: number) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set('page', String(newPage));
+      return next;
+    });
+  };
 
   return (
     <div>
@@ -36,11 +26,8 @@ export function CharacterListPage() {
           <p>
             Found {info?.count ?? 0} characters, page {page} of {info?.pages ?? 0}
           </p>
-          <ul>
-            {characters.map((character) => (
-              <li key={character.id}>{character.name}</li>
-            ))}
-          </ul>
+          <CharacterList characters={characters} />
+          {info && <Pagination page={page} pages={info.pages} onPageChange={handlePageChange} />}
         </>
       )}
       <Outlet />
